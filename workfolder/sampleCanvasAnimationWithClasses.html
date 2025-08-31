@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Example Canvas Animation with 500 Balls</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <script>
+        class Ball {
+            constructor(x, y, xSpeed, ySpeed, red, green, blue, radius) {
+                this.x = x;
+                this.y = y;
+                this.xSpeed = xSpeed;
+                this.ySpeed = ySpeed;
+                this.red = red;
+                this.green = green;
+                this.blue = blue;
+                this.radius = radius;
+            }
+
+            setColor(red, green, blue) {
+                this.red = red;
+                this.green = green;
+                this.blue = blue;
+            }
+
+            moveOneStep() {
+                this.x += this.xSpeed;
+                this.y += this.ySpeed;
+            }
+
+            draw(ctx) {
+                ctx.fillStyle = `rgb(${this.red}, ${this.green}, ${this.blue})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        // Function to create a random number within a range
+        function getRandom(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        // Following best practices, it's all inside a window load event
+        window.addEventListener("load", function (event) {
+            // Global variables
+            let balls = []; // Array to hold all the balls
+            let timerId; // Holds the id of the timer
+
+            let c = document.getElementById("animationCanvas");
+            let ctx = c.getContext("2d");
+
+            // Create 500 balls with random properties
+            for (let i = 0; i < 500; i++) {
+                const x = getRandom(0, c.width); // Random x position
+                const y = getRandom(0, c.height); // Random y position
+                const xSpeed = getRandom(-2, 2); // Random x speed
+                const ySpeed = getRandom(-2, 2); // Random y speed
+                const red = Math.floor(getRandom(0, 256)); // Random red value (0-255)
+                const green = Math.floor(getRandom(0, 256)); // Random green value (0-255)
+                const blue = Math.floor(getRandom(0, 256)); // Random blue value (0-255)
+                const radius = getRandom(2, 10); // Random radius (2-10)
+
+                // Create a new ball and add it to the array
+                balls.push(new Ball(x, y, xSpeed, ySpeed, red, green, blue, radius));
+            }
+
+            // Starts the animation
+            function startAnimation() {
+                // 16 milliseconds works out to 62.5 frames per second.
+                // For games, 60 frames per second is standard.
+                timerId = setInterval(updateAnimation, 16);
+                console.log("Animation Started");
+            }
+
+            // Stops the animation
+            function stopAnimation() {
+                clearTimeout(timerId);
+                console.log("Animation Stopped");
+            }
+
+            // This function is called every 16 milliseconds
+            function updateAnimation() {
+                // 1. Clear the canvas
+                ctx.clearRect(0, 0, c.width, c.height);
+
+                // 2. Move and draw all the balls
+                for (let ball of balls) {
+                    // Move the ball
+                    ball.moveOneStep();
+
+                    // Bounce the ball off the edges of the canvas
+                    if (ball.x + ball.radius >= c.width || ball.x - ball.radius <= 0) {
+                        ball.xSpeed *= -1; // Reverse x direction
+                    }
+                    if (ball.y + ball.radius >= c.height || ball.y - ball.radius <= 0) {
+                        ball.ySpeed *= -1; // Reverse y direction
+                    }
+
+                    // Draw the ball
+                    ball.draw(ctx);
+                }
+            }
+
+            // Start the animation
+            startAnimation();
+        });
+    </script>
+</head>
+
+<body style='text-align:center;'>
+    <canvas id='animationCanvas' width='768' height='400' style='background-color:black;'></canvas>
+</body>
+
+</html>

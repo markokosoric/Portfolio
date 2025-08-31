@@ -1,0 +1,35 @@
+1. SELECT * FROM orderdetails;
+
+2. SELECT * FROM orderdetails WHERE OrderID = 10281;
+
+3. SELECT ProductID FROM orderdetails WHERE Quantity > 90 ORDER BY Quantity DESC;
+
+4. SELECT ProductID FROM orderdetails ORDER BY Quantity DESC LIMIT 1;
+
+5. INSERT INTO employees (LastName, FirstName, BirthDate, Notes, Education)
+VALUES ('Smith', 'Amy', '1969-11-02', 'B.A. in Basket Weaving from University of South Southwestern Ontario', 'B.A.');
+
+6. SELECT * FROM employees WHERE FirstName = 'Amy' AND LastName = 'Smith';
+
+7. SELECT SupplierID FROM suppliers WHERE CompanyName = 'Bigfoot Breweries';
+
+8. UPDATE suppliers
+SET ContactName = 'Mary Shelley', Phone = '(503) 555-4242'
+WHERE CompanyName = 'Bigfoot Breweries';
+
+9. SELECT * FROM suppliers WHERE CompanyName = 'Bigfoot Breweries';
+
+10. UPDATE orderdetails
+SET Quantity = Quantity + 10;
+
+11. UPDATE products
+SET UnitPrice = UnitPrice * 0.5
+WHERE UnitPrice > 10;
+
+12. SELECT * FROM products WHERE UnitPrice <= 10;
+
+13. DELETE FROM products WHERE UnitPrice <= 10;
+
+14. SELECT * FROM products WHERE UnitPrice <= 10;
+
+15. SELECT * FROM products WHERE UnitPrice > 10;

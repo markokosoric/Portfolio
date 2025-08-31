@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Example Canvas Animation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <script type='text/javascript'>
+        window.addEventListener("load", function (event) {
+            let loadImage = false;
+            let logoImage = new Image();
+            logoImage.src = "images/image1.png";
+
+            let c = document.getElementById("animationCanvas");
+            let ctx = c.getContext("2d");
+
+            let imageX, imageY, targetY, imageYSpeed;
+            let text = {
+                x: c.width / 2, y: (c.height / 2) - 50,
+                xSpeed: 0.5, ySpeed: 0.5,
+                red: 255, green: 255, blue: 255, opacity: 0,
+                width: 20
+            };
+
+            let text2 = {
+                x: c.width / 2, y: (c.height / 2) - 50,
+                xSpeed: 0.5, ySpeed: 0.5,
+                red: 255, green: 255, blue: 255, opacity: 1,
+                width: 20
+            };
+
+            let timerId;
+
+            logoImage.addEventListener("load", function (event) {
+                loadImage = true;
+
+                imageX = (c.width / 2) - (logoImage.width / 8) / 2;
+                imageY = c.height + 50;
+                targetY = (c.height / 2) - (logoImage.height / 8) / 2 + 30;
+                imageYSpeed = 2;
+
+                startAnimation();
+            });
+
+            function startAnimation() {
+                timerId = setInterval(updateAnimation, 16);
+                console.log("Animation Started");
+            }
+
+            function stopAnimation() {
+                clearTimeout(timerId);
+                console.log("Animation Stopped");
+            }
+
+            function updateAnimation() {
+                if (loadImage) {
+                    ctx.clearRect(0, 0, c.width, c.height);
+
+                    if (imageY > targetY) {
+                        imageY -= imageYSpeed;
+                    }
+                    if (imageY <= (targetY + 50)) {
+                        text2.y -= 2;
+                        if (text2.y <= 0) {
+                            text.opacity += 0.05;
+                        }
+                    }
+
+                    ctx.font = "20px Arial";
+                    ctx.fillStyle = "rgb(" + text.red + "," + text.green + "," + text.blue + "," + text.opacity + ")";
+                    ctx.textAlign = "center";
+                    ctx.fillText("404 Job Not Found!", text.x, text.y);
+                    ctx.fillStyle = "rgb(" + text2.red + "," + text2.green + "," + text2.blue + "," + text2.opacity + ")";
+                    ctx.fillText("When we are in marauder mode expect to get the finest code!", text2.x, text2.y);
+                    ctx.drawImage(logoImage, imageX, imageY, logoImage.width / 8, logoImage.height / 8);
+
+                    if (text.opacity >= 1) {
+                        stopAnimation();
+                    }
+                }
+            }
+        });
+    </script>
+</head>
+
+<body style='text-align:center;'>
+    <canvas id='animationCanvas' width='768' height='400' style='background-color:black;'></canvas>
+</body>
+
+</html>

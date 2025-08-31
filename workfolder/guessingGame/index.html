@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+Example Canvas Animation
+Sam Scott, McMaster, 2024
+-->
+<html>
+
+<head>
+    <title>Example Canvas Animation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="css/style.css">
+    <script type='text/javascript'>
+        // Following best practices, it's all inside a window load event
+        class GuessTheNumber{
+            constructor(secretNum = Math.floor(Math.random() * 100 + 1), count = 0, message = ""){
+                this.secretNum = secretNum; 
+                this.count = count;
+                this.message = message;  
+            }
+
+            static load() {
+                let savedGame = localStorage.GuessTheNumber;
+                if (!savedGame) {
+                    console.log("No saved game found. Starting a new game.");
+                    return null;
+                }
+                console.log("Saved game found. Resuming game.");
+                let parsedGame = JSON.parse(savedGame);
+                return new GuessTheNumber(parsedGame.secretNum, parsedGame.count, parsedGame.message);
+
+            }
+
+            save(){
+                return localStorage.GuessTheNumber = JSON.stringify(this);
+            }
+
+            guess(num){
+                this.count += 1
+                if (this.secretNum == num){
+                    return "correct"
+                }
+                else if (this.secretNum < num){
+                    return "too high"
+                }
+                else{
+                    return "too low"
+                }
+            }
+        }
+
+
+        window.addEventListener("load", function(event){
+
+            let guessButton = document.getElementById("guessButton");
+            let guessInput = document.getElementById("guessInput");
+            let message = document.getElementById("message");
+            let guessCounter = document.getElementById("guessCounter");
+            let userGuess = 0
+            let game = GuessTheNumber.load() || new GuessTheNumber();
+            let result;
+            message.style.display = "flex";
+            message.innerHTML = game.message;
+            guessCounter.innerHTML = "Guesses: " + game.count;
+
+
+
+
+            guessButton.addEventListener("click", function(event){
+                userGuess = parseInt(guessInput.value);
+                result = game.guess(userGuess);
+
+
+                if (result == "correct"){
+                    message.style.display = "flex";
+                    message.innerHTML = "Correct! New Game has begun!";
+                    guessCounter.innerHTML = "Guesses: 0"
+                    localStorage.clear();
+                    game = new GuessTheNumber();
+                    
+                }
+                else if (result == "too high"){
+                    message.style.display = "flex";
+                    game.message = "Too High! Try Again!";
+                    message.innerHTML = "Too High! Try Again!";
+                    guessCounter.innerHTML = "Guesses: " + game.count;
+                }
+                else if (result == "too low"){
+                    message.style.display = "flex";
+                    game.message = "Too Low! Try Again!"
+                    message.innerHTML = "Too Low! Try Again!";
+                    guessCounter.innerHTML = "Guesses: " + game.count;
+                }
+
+
+                if (game.count >= 10 && result !== "correct") {
+                    message.style.display = "flex";
+                    message.innerHTML = "Game Over! The number was " + game.secretNum + ". <br>Starting a new game.";
+                    guessCounter.innerHTML = "Guesses: 0";
+                    localStorage.clear();
+                    game = new GuessTheNumber();
+                }
+
+                game.save();                
+
+                
+            });
+
+        });
+    </script>
+</head>
+
+<body style='text-align:center;'>
+    <div id="container">
+        <p id="guessCounter">Guesses: 0</p>
+        <input type="number" value = "1" min="1" max="100" class="button" id="guessInput">
+        <input type="button" value="Guess" class="button" id="guessButton">
+        <p id="message"></p>
+    </div>
+</body>
+
+</html>

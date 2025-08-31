@@ -1,0 +1,193 @@
+/**
+ * Author: Marko Kosoric, Student Number: 400591276
+ * Date: 25/02/2025
+ * Description: This CSS file contains the styles for the Rock-Paper-Scissors game. It defines the layout, colors, and animations 
+ * for the game interface, including buttons, images, and containers. The file also includes responsive design adjustments for smaller screens.
+ */
+
+/* General body styling */
+body {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 0; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+
+/* Styling for the initial container where the player inputs their information */
+#container {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for buttons */
+.button {
+    background-color: #4CAF50; 
+    color: white; 
+    margin-top: 20px;
+    padding: 10px 20px; 
+    font-size: 16px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: background-color 0.3s, transform 0.2s; 
+}
+
+/* Button hover effect */
+.button:hover {
+    background-color: #45a049; 
+    transform: scale(1.05); 
+}
+
+/* Button active (click) effect */
+.button:active {
+    background-color: #3e8e41; 
+    transform: scale(0.98); 
+}
+
+/* Styling for the warning message */
+#warning {
+    display: none; 
+    color: red;
+    font-weight: bold;
+}
+
+/* Styling for the main game container */
+#container2 {
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the score display */
+#score {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Styling for the Rock, Paper, Scissors images */
+.rpsImage img {
+    height: 150px;
+    width: 150px;
+    padding: 10px; 
+    margin: 10px;
+    border-radius: 10px; 
+    background-color: #f9f9f9;
+    transition: all 0.3s ease-in-out; 
+    cursor: pointer; 
+}
+
+/* Hover effect for Rock, Paper, Scissors images */
+.rpsImage img:hover {
+    background-color: #4CAF50; 
+    border-color: #388E3C;
+    transform: scale(1.1); 
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3); 
+}
+
+/* Active (click) effect for Rock, Paper, Scissors images */
+.rpsImage img:active {
+    transform: scale(0.95); 
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2); 
+}
+
+/* Styling for the result container (shows opponent's choice and round result) */
+#container3 {
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the opponent's choice image */
+#opponentImage {
+    height: 150px;
+    width: 150px;
+}
+
+/* Styling for the "You won!" message */
+#playerWin {
+    display: none; 
+    color: green;
+}
+
+/* Styling for the "Opponent won!" message */
+#opponentWin {
+    display: none; 
+    color: red;
+}
+
+/* Styling for the "Draw" message */
+#draw {
+    display: none; 
+}
+
+/* Styling for the final result container (shows if the player won or lost the game) */
+#container4 {
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the "You Won!" message */
+#win {
+    display: none;
+}
+
+/* Styling for the "You Lose!" message */
+#lose {
+    display: none; 
+}
+
+/* Styling for the instructions container */
+#container5 {
+    display: none; 
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design adjustments for screens smaller than 700px */
+@media (max-width:700px){
+    .rpsImage img {
+        height: 70px;
+        width: 70px;
+    }   
+
+    #container5{
+        font-size: smaller;
+    }
+}

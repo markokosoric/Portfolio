@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+Finish this program by filling in JavaScript that checks if the user’s answer to 
+the addition question is correct, and then display “Correct” or “Incorrect” on the 
+web page by changing the innerHTML of the <h1> element.
+
+Sam Scott, McMaster University, 2025
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>addition</title>
+    <style>
+      /* CSS for when the input is invalid */
+      .invalid-input {
+        background-color: red;
+        border: 5px solid black;
+        color: white;
+      }
+
+      /* CSS for result text */
+      h1.correct {
+        color: green;
+      }
+
+      h1.incorrect {
+        color: red;
+      }
+    </style>
+    <script type="text/javascript">
+      function addition() {
+        // Generate two random integers between -100 and 100
+        var op1 = Math.floor(Math.random() * 200 - 100);
+        var op2 = Math.floor(Math.random() * 200 - 100);
+
+        // Prompt the user for their answer to the addition question
+        var userAnswer = prompt("What is " + op1 + " + " + op2 + "?");
+
+        // Get the h1 element to display result
+        var resultElement = document.getElementById("result");
+
+        // Remove the invalid-input class if present (reset state)
+        resultElement.classList.remove("invalid-input", "correct", "incorrect");
+
+        // Check if the user input is a valid number
+        if (isNaN(userAnswer) || userAnswer.trim() === "") {
+          // Add class to turn h1 into a red box if input is invalid
+          resultElement.classList.add("invalid-input");
+          resultElement.innerHTML = "Please enter a valid number!";
+          return;
+        }
+
+        // Calculate the correct answer
+        var correctAnswer = op1 + op2;
+
+        // Check if the user's answer is correct
+        if (parseInt(userAnswer) === correctAnswer) {
+          resultElement.classList.add("correct");
+          resultElement.innerHTML = "Correct!";
+        } else {
+          resultElement.classList.add("incorrect");
+          resultElement.innerHTML =
+            "Incorrect. The correct answer is " + correctAnswer + ".";
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <p>Run addition() from the console to get going.</p>
+    <h1 id="result" style="color: red"></h1>
+  </body>
+</html>

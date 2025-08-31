@@ -1,0 +1,16 @@
+<form action="vote.php" method="POST">
+    <label for="poll_id">Poll ID:</label>
+    <input type="number" name="poll_id" id="poll_id" required min="1"><br><br>
+  
+    <label for="option">Choose an option (1–4):</label>
+    <select name="option" id="option" required>
+      <option value="">--Select Option--</option>
+      <option value="1">Option 1</option>
+      <option value="2">Option 2</option>
+      <option value="3">Option 3</option>
+      <option value="4">Option 4</option>
+    </select><br><br>
+  
+    <button type="submit">Vote</button>
+  </form>
+  

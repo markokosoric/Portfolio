@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Canvas Test Bed</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <style type="text/css">
+        #testCanvas {
+            background-color: silver;
+            margin: 30px;
+        }
+        body {
+            text-align: center;
+            color:silver;
+            background-color: rgb(53, 66, 29);
+        }
+    </style>
+    <script>
+        window.addEventListener("load", function () {
+            let c = document.getElementById("testCanvas");
+            let ctx = c.getContext("2d");
+            let button2 = document.getElementById("button2");
+            let button3 = document.getElementById("button3");
+            let button4 = document.getElementById("button4");
+            let counter = 0;
+            let random = 0;
+
+            button2.addEventListener("click", function(event){
+
+                ctx.fillStyle = "black";
+                ctx.fillRect(10 + counter * 60,300,40,40);
+                ctx.beginPath();
+                ctx.moveTo(10 + counter * 60,300);
+                ctx.lineTo(30  + counter * 60,280);
+                ctx.lineTo(50  + counter * 60,300);
+                ctx.closePath();
+                ctx.fillStyle = "brown";
+                ctx.fill();
+                counter++;
+            });
+
+            button3.addEventListener("click", function(event){
+
+                ctx.fillStyle = "red";
+                ctx.fillRect(10 + (counter-1) * 60,350,40,10);
+                ctx.fillStyle = "black";
+                ctx.beginPath();
+                ctx.arc(15 + (counter-1) * 60,365,5,0,Math.PI*2);
+                ctx.arc(45 + (counter-1) * 60,365,5,0,Math.PI*2);
+                ctx.closePath();
+                ctx.fill();
+                
+            })
+
+            button4.addEventListener("click", function(event){
+                let colorArray = ["red", "yellow", "blue", "orange", "pink"];
+                let i = Math.floor(Math.random() * colorArray.length);
+                let randomColor = colorArray[i];
+
+                
+                let x = 10 + random * Math.floor(Math.random() * 380); 
+                let y = 10 + random * Math.floor(Math.random() * 230); 
+
+                ctx.fillStyle = randomColor;
+                ctx.beginPath();
+                ctx.arc(x, y, 10, 0, Math.PI * 2); 
+                ctx.closePath();
+                ctx.fill();
+
+                random = 1;
+            });
+
+                
+        });
+
+    </script>
+</head>
+
+<body>
+    <h1>Canvas Test Bed 4</h1>
+    <canvas id="testCanvas" width="400" height="400"></canvas>
+    <br>
+    <input type="button" value="Button 1">
+    <input id = "button2" type="button" value="Button 2">
+    <input id = "button3" type="button" value="Button 3">
+    <input id = "button4" type="button" value="Button 4">
+</body>
+
+</html>

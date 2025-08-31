@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+TODO: This is a comment. Change this header comment to describe the 
+web page and include your name as author.
+-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Types</title>
+</head>
+
+<body>
+    <script>
+        let x = Math.floor(Math.random() * 201) - 100;
+        let y = Math.floor(Math.random() * 201) - 100;
+        let z = x + y
+        let n;
+        do {
+            let x = Math.floor(Math.random() * 201) - 100;
+            let y = Math.floor(Math.random() * 201) - 100;
+            let z = x + y
+            let n;
+
+            do {
+                n = parseInt(prompt("What is " + x + " + " + y + "?" ));
+            
+            } while(n !== z);
+
+            if (n === z)
+                alert("Correct!")
+            else 
+                alert("Wrong!")
+        } while (confirm("Would you like another question?"))
+
+        alert("Goodbye!")
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+Author: Marko Kosoric, Student Number: 400591276
+Date: 25/02/2025
+Description: This HTML file is the main page for a Rock-Paper-Scissors game. 
+It includes input fields for the player's name, age, and favorite color, and 
+provides a user interface for playing the game. The game allows the player to 
+choose between rock, paper, or scissors, and displays the result of each round. 
+The game continues until one player reaches 3 wins.
+-->
+
+<html>
+
+<head>
+    <meta charset=utf-8>
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="css/rockpaperscissors.css">
+    <script src="js/intro.js"></script>
+    <title>Rock-Paper-Scissors</title>
+</head>
+
+<body>
+    <!-- Container for the initial player information input -->
+    <div id="container">
+        <h1>Rock Paper Scissors</h1>
+        <p>Name:</p>
+        <input type="text" placeholder="Name Goes Here" id="name">
+        <p>Age:</p>
+        <input type="number" value="0" max="100" min="0" id="age">
+        <p>Favourite Colour:</p>
+        <input type="color" id="colour">
+        <p id="warning">Please fill in all fields!</p>
+        <input type="button" value="Play" class="button" id="playButton">
+    </div>
+
+    <!-- Container for the game interface -->
+    <div id="container2">
+        <header id="header">
+            <h1>Rock Paper Scissors</h1>
+            <div id="score">
+                <p id="playerScore">Name's Score: 0</p>
+                <p id="opponentScore">Opponent's Score: 0</p>
+            </div>
+        </header>
+        <div id="content1">
+            <h1>Choose one!</h1>
+            <a class="rpsImage" id="rock" href="#"><img src="images/rock.png" width=100 alt="Rock"></a>
+            <a class="rpsImage" id="paper" href="#"><img src="images/paper.png" width=100 alt="Paper"></a>
+            <a class="rpsImage" id="scissors" href="#"><img src="images/scissors.png" width=100 alt="Scissors"></a>
+        </div>
+        <input type="button" value="Help" class="button" id="helpButton">
+    </div>
+
+    <!-- Container for displaying the result of each round -->
+    <div id="container3">
+        <h1>Rock Paper Scissors</h1>
+        <p>The opponent chose:</p>
+        <a href="#"><img id="opponentImage" src="images/rock.png" width=100 alt="Rock"></a>
+        <p id="playerWin">You won!</p>
+        <p id="opponentWin">Opponent Won</p>
+        <p id="draw">Draw</p>
+        <input type="button" value="Next" class="button" id="nextButton">
+    </div>
+
+    <!-- Container for displaying the final result of the game -->
+    <div id="container4">
+        <h1 id="win">You Won!</h1>
+        <h1 id="lose">You Lose!</h1>
+        <input type="button" value="Play Again" class="button" id="playAgainButton">
+        <input type="button" value="Quit" class="button" id="quitButton">
+    </div>
+
+    <!-- Container for displaying game instructions -->
+    <div id="container5">
+        <h1>Instructions</h1>
+        <h2>1. Choose Your Move</h2>
+        <p>Select one of the three options: Rock, Paper, or Scissors. The computer will choose an option at random. </p>
+        <h2>2. Reveal your Choices</h2>
+        <p>The computer will reveal its choice.</p>
+        <h2>3. Determine the Winner</h2>
+        <ul>
+            <li>Rock beats Scissors (Rock crushes Scissors).</li>
+            <li>Scissors beats Paper (Scissors cut Paper).</li>
+            <li>Paper beats Rock (Paper covers Rock).</li>
+        </ul>
+        <h2>4. Keep Score</h2>
+        <p>Players continue playing rounds, and the first to reach 3 wins.</p>
+        <input type="button" value="Back" class="button" id="backButton">
+    </div>
+</body>
+
+</html>

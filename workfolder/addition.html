@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+Finish this program by filling in JavaScript that checks if the user’s answer to 
+the addition question is correct, and then display “Correct” or “Incorrect” on the 
+web page by changing the innerHTML of the <h1> element.
+
+Sam Scott, McMaster University, 2025
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>addition</title>
+    <script type="text/javascript">
+      function addition() {
+        // Generate two random integers between -100 and 100
+        var op1 = Math.floor(Math.random() * 200 - 100);
+        var op2 = Math.floor(Math.random() * 200 - 100);
+
+        // Prompt the user for their answer to the addition question
+        var userAnswer = prompt("What is " + op1 + " + " + op2 + "?");
+
+        // Calculate the correct answer
+        var correctAnswer = op1 + op2;
+
+        // Check if the user's answer is correct
+        if (parseInt(userAnswer) === correctAnswer) {
+          document.getElementById("result").innerHTML = "Correct!";
+        } else {
+          document.getElementById("result").innerHTML =
+            "Incorrect. The correct answer is " + correctAnswer + ".";
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <p>Run addition() from the console to get going.</p>
+    <h1 style="color: red" id="result"></h1>
+  </body>
+</html>

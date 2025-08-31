@@ -1,0 +1,156 @@
+/* Author Name: Marko Kosoric Date: 02/02/2025 */
+
+body{
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    margin: auto;   
+    display: flex;
+}
+
+#header{
+    width: 25%;
+    margin: 2%;
+    padding: 2%;
+    border-style: solid;
+}
+
+#content {
+    width: 75%;
+    min-height: 80vh;
+    display: flex;
+    margin: 2%;
+    padding: 2%;
+    border-style: solid;
+    flex-wrap: wrap;
+}
+
+#header img{
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.content-item {
+    display: block;
+    width: 25%;
+    margin: auto;
+    text-align: center;
+}
+
+.content-item p{
+    font-size: x-small;
+}
+
+.content-item img{
+    width: 80%;
+    height: 125px;
+    margin: 0 auto 10px;
+}
+
+@media (max-width:1024px) {
+
+    body{
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        background-color: lightgray;
+    }
+
+    #container{
+        flex-direction: column;
+        width: 95%;
+        align-items: center;
+    }
+
+    #header{
+        width: 100%;
+        display: flex;
+        text-align: left;
+        align-items: center;
+        margin: 1%;
+    }
+
+    #header img{
+        width: 30%;
+        height: 200px;
+        margin: 20px;
+    }
+
+    #header-text{
+        width: 50%;
+    }
+
+    #content{
+        width: 100%;
+        margin-top: 1%;
+        justify-content: space-evenly;
+    }
+
+    .content-item{
+        width: 45%;
+    }
+
+    .content-item img{
+        width: 60%;
+        height: 125px;
+        margin: 0 auto 5px;
+        
+    }
+
+    .content-item:nth-last-child(-n+2){
+        display: none;
+    }
+}
+
+@media (max-width:480px){
+
+    body{
+        font-family: cursive;
+        background-color: lightblue;
+    }
+
+    #header{
+        border-style: none;
+    }
+
+    #header h4{
+        font-size: 150%
+    }
+    #header p{
+        display: none;
+    }
+
+    #header img{
+        align-items: left;
+        height: 200px;
+        margin: 20px;
+    }
+
+    #header-text{
+        width: 70%;
+    }
+
+    #content{
+        width: 90%;
+        margin-top: 30%;
+        align-items: none;
+        justify-content: left;
+        border-style: none;
+    }
+
+    .content-item{
+        width: 100%;
+        text-align: left;
+        justify-content: none;
+    }
+
+    .content-item img{
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 5px;
+        
+    }
+
+    .content-item:nth-last-child(-n+4){
+        display: none;
+    }
+}

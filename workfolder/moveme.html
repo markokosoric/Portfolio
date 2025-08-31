@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Move the Circle</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      #container {
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 500px;
+        height: 500px;
+        border: 10px solid black;
+        border-radius: 70px;
+      }
+      #moveme {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        height: 100px;
+        background-color: green;
+        border-radius: 100px;
+        border: 10px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="moveme"></div>
+    </div>
+
+    <script>
+      // Initial position of the circle
+      let currentX = 0;
+      let currentY = 0;
+
+      // Move the circle to a random position within the container
+      function moveCircleRandomly() {
+        // Ask the user if they want to move the circle
+        if (confirm("Do you want to move the circle to a random position?")) {
+          // Get the container element dimensions
+          const container = document.getElementById("container");
+          const containerWidth = container.offsetWidth;
+          const containerHeight = container.offsetHeight;
+
+          // Get the circle element dimensions
+          const circle = document.getElementById("moveme");
+          const circleWidth = circle.offsetWidth;
+          const circleHeight = circle.offsetHeight;
+
+          // Calculate a random position inside the container, ensuring the circle doesn't overflow
+          const randomX = Math.floor(
+            Math.random() * (containerWidth - circleWidth)
+          );
+          const randomY = Math.floor(
+            Math.random() * (containerHeight - circleHeight)
+          );
+
+          // Move the circle by setting its top and left properties
+          circle.style.left = randomX + "px";
+          circle.style.top = randomY + "px";
+
+          // Update the current position variables
+          currentX = randomX;
+          currentY = randomY;
+        }
+      }
+
+      // Move the circle by direction input (U, D, L, R)
+      function moveCircleByDirection() {
+        // Ask the user for input
+        const direction = prompt(
+          "Enter direction (U = Up, D = Down, L = Left, R = Right, Q = Quit):"
+        );
+
+        // Get the container dimensions
+        const container = document.getElementById("container");
+        const containerWidth = container.offsetWidth;
+        const containerHeight = container.offsetHeight;
+
+        // Get the circle element
+        const circle = document.getElementById("moveme");
+        const circleWidth = circle.offsetWidth;
+        const circleHeight = circle.offsetHeight;
+
+        // Move the circle based on the input
+        switch (direction.toUpperCase()) {
+          case "U": // Move Up
+            if (currentY - 20 >= 0) {
+              currentY -= 20;
+            }
+            break;
+          case "D": // Move Down
+            if (currentY + 20 <= containerHeight - circleHeight) {
+              currentY += 20;
+            }
+            break;
+          case "L": // Move Left
+            if (currentX - 20 >= 0) {
+              currentX -= 20;
+            }
+            break;
+          case "R": // Move Right
+            if (currentX + 20 <= containerWidth - circleWidth) {
+              currentX += 20;
+            }
+            break;
+          case "Q": // Quit (stop moving)
+            return;
+          default:
+            alert("Invalid input! Please enter U, D, L, R, or Q.");
+            return;
+        }
+
+        // Apply the new position to the circle
+        circle.style.left = currentX + "px";
+        circle.style.top = currentY + "px";
+      }
+    </script>
+  </body>
+</html>

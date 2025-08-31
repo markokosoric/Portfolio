@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Simple innerHTML Example</title>
+    <style>
+      div {
+        border: 1px solid black;
+      }
+    </style>
+    <script>
+      function changeDiv() {
+        var userInput = prompt("Enter a positive integer:");
+        var number = parseInt(userInput);
+
+        if (isNaN(number) || number <= 0) {
+          alert("Please enter a valid positive integer.");
+          return;
+        }
+
+        var output = "";
+        for (var i = 1; i <= number; i++) {
+          output += "<p>" + i + "</p>";
+        }
+
+        document.getElementById("target").innerHTML = output;
+      }
+    </script>
+  </head>
+
+  <body>
+    <h1>A Simple Example</h1>
+    <div id="target" style="color: red">Here is some text in a div.</div>
+    <p>
+      Click the button below to enter a number, and see the integers displayed
+      in the div:
+    </p>
+    <button onclick="changeDiv()">Submit</button>
+  </body>
+</html>

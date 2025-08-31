@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Strength Checker</title>
+  <style>
+    input.valid {
+      border: 2px solid green;
+    }
+    input.invalid {
+      border: 2px solid red;
+    }
+  </style>
+</head>
+<body>
+  <h2>Create a Password</h2>
+  <input type="password" id="password" placeholder="Enter password">
+
+  <script>
+    const passwordInput = document.getElementById("password");
+
+    passwordInput.addEventListener("input", () => {
+      const password = passwordInput.value;
+
+      fetch("check_password.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "password=" + encodeURIComponent(password)
+      })
+      .then(response => response.text())
+      .then(result => {
+        if (result.trim() === "OK") {
+          passwordInput.classList.add("valid");
+          passwordInput.classList.remove("invalid");
+        } else {
+          passwordInput.classList.add("invalid");
+          passwordInput.classList.remove("valid");
+        }
+      })
+      .catch(error => {
+        console.error("Error checking password:", error);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Hunt the Wumpus CSS. Sam Scott, McMaster University, 2025. */
+/* Base styling */
+body {
+    background-color:saddlebrown;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 32px;
+    color:antiquewhite;
+}
+
+/* Form input styling */
+input {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+}
+
+/* Game grid layout */
+table {
+    margin: auto;
+}
+
+/* Cell styling */
+table,
+td {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+/* Interactive cell links */
+a {
+    text-decoration: none;
+    display: block;
+    padding: 30px;
+    margin: 5px;
+    background-color: burlywood;
+}
+
+/* Hover effects */
+td:hover {
+    background-color: crimson;
+}
+
+/* Responsive container */
+#container {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
